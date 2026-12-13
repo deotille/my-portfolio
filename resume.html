@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deotille Goyet — Resume (English)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #271E2E;
+      --ink-soft: #4A3E52;
+      --pink: #F24B8C;
+      --crimson: #C91D48;
+      --sky: #55BDF0;
+      --sky-soft: #D7F1FF;
+      --turquoise: #19B7A7;
+      --sun: #FFD447;
+      --sun-soft: #FFF4C2;
+      --cream: #FFFCE8;
+      --border: rgba(39, 30, 46, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 28px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .toolbar button.primary {
+      background: var(--pink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .toolbar a:hover,
+    .toolbar button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(22, 48, 66, 0.08);
+    }
+
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 2.5px solid var(--ink);
+      border-top: 8px solid var(--pink);
+      overflow: hidden;
+      box-shadow: 0 12px 0 var(--crimson);
+      display: grid;
+      grid-template-columns: 250px 1fr;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #FFD7E7 0%, var(--cream) 52%, var(--sky-soft) 100%);
+      padding: 36px 26px;
+      border-right: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 8px 22px rgba(22, 48, 66, 0.12);
+    }
+
+    .side-section h2 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--turquoise);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(38, 176, 163, 0.22);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .contact-list a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(22, 48, 66, 0.12);
+    }
+
+    .lang-item span:last-child {
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .simple-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .simple-list li::before {
+      content: "• ";
+      color: var(--turquoise);
+      font-weight: 700;
+    }
+
+    .main {
+      padding: 36px 36px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header {
+      border-bottom: 2px solid var(--sand);
+      padding-bottom: 18px;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .role {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--turquoise);
+    }
+
+    .availability {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--sun);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .summary {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+    }
+
+    .entry-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      padding-top: 2px;
+    }
+
+    .entry-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-org {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 5px;
+    }
+
+    .entry-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.79rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .entry-bullets li::before {
+      content: "– ";
+      color: var(--sky);
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .sheet {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        max-width: 100%;
+        min-height: 297mm;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">← Back to Portfolio</a>
+    <button class="primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <article class="sheet">
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <img class="avatar" src="assets/portrait.jpg" alt="Portrait of Deotille Goyet" />
+      </div>
+
+      <section class="side-section">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li>+33 (0)6 27 89 13 05</li>
+          <li><a href="mailto:deotille.goyet@efap.com">deotille.goyet@efap.com</a></li>
+          <li>France (Paris / International)</li>
+          <li><a href="https://www.linkedin.com/in/deotille-goyet/" target="_blank" rel="noopener">linkedin.com/in/deotille-goyet</a></li>
+        </ul>
+      </section>
+
+      <section class="side-section">
+        <h2>Tools &amp; Platforms</h2>
+        <div class="pill-list">
+          <span class="pill">Adobe Illustrator</span>
+          <span class="pill">Adobe Suite</span>
+          <span class="pill">Canva</span>
+          <span class="pill">Mailchimp</span>
+          <span class="pill">Squarespace</span>
+          <span class="pill">Microsoft Office</span>
+          <span class="pill">Google Workspace</span>
+          <span class="pill">BillJobs</span>
+          <span class="pill">NetShare</span>
+          <span class="pill">Trace One</span>
+          <span class="pill">Dalim</span>
+          <span class="pill">Loopz</span>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <h2>Languages</h2>
+        <div class="lang-item"><span>English</span><span>Native</span></div>
+        <div class="lang-item"><span>French</span><span>Native</span></div>
+        <div class="lang-item"><span>Spanish</span><span>B2</span></div>
+        <div class="lang-item"><span>Mandarin</span><span>Basic</span></div>
+      </section>
+
+      <section class="side-section">
+        <h2>Soft Skills</h2>
+        <ul class="simple-list">
+          <li>Strong interpersonal skills</li>
+          <li>Collaborative teamwork</li>
+          <li>Versatility &amp; adaptability</li>
+          <li>Energetic &amp; proactive</li>
+          <li>Leadership &amp; ownership</li>
+        </ul>
+      </section>
+
+      <section class="side-section">
+        <h2>Interests</h2>
+        <ul class="simple-list">
+          <li>Piano (played &amp; taught for 13 years)</li>
+          <li>Cultural travel</li>
+          <li>Basketball</li>
+          <li>Board games &amp; hands-on projects</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <h1 class="name">Deotille Goyet</h1>
+        <p class="role">MBA Student in Strategic Communication &amp; Marketing — EFAP Paris</p>
+        <span class="availability">Available from April 2027 · 6-Month Internship or International Program (V.I.E.)</span>
+        <p class="summary">
+          French-American nursing graduate currently completing an MBA in Strategic Communication &amp; Marketing at EFAP Paris. Bringing a unique hybrid profile bridging healthcare expertise and brand communication, I thrive on strategic and creative projects — seeking an international or healthcare-focused opportunity starting April 2027.
+        </p>
+      </header>
+
+      <section>
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <div class="entry">
+            <div class="entry-date">Jul 2025 –<br />Jan 2026</div>
+            <div>
+              <h3 class="entry-title">Junior Project Manager (Internship &amp; Fixed-Term Contract)</h3>
+              <p class="entry-org">Blackandgold — Paris, France</p>
+              <ul class="entry-bullets">
+                <li>Managed packaging projects from initial creative concept through final production.</li>
+                <li>Drafted strategic and creative briefs aligned with brand objectives.</li>
+                <li>Coordinated internal teams and external stakeholders (clients, suppliers, vendors).</li>
+                <li>Oversaw creative revision rounds, artwork file quality control, and admin/financial tracking.</li>
+                <li>Tools: BillJobs, NetShare, Trace One, Dalim, Loopz.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-date">Oct 2024 –<br />Jan 2025</div>
+            <div>
+              <h3 class="entry-title">Communication Assistant (Internship)</h3>
+              <p class="entry-org">Bellebouffe — Lyon, France</p>
+              <ul class="entry-bullets">
+                <li>Managed event projects and coordinated volunteer teams.</li>
+                <li>Created and published digital and print content (social media, posters, newsletters, press releases, website).</li>
+                <li>Led community engagement initiatives and developed visibility strategies.</li>
+                <li>Tools: Adobe Illustrator, Mailchimp, Squarespace, Excel.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-date">Sep 2021 –<br />Jul 2024</div>
+            <div>
+              <h3 class="entry-title">Nursing Student (Clinical Placements)</h3>
+              <p class="entry-org">Hospitals across Lyon &amp; Region, France</p>
+              <ul class="entry-bullets">
+                <li>Built core strengths in empathetic communication, crisis response, composure under pressure, adaptability, and multidisciplinary teamwork.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-date">Sep 2020 –<br />Aug 2021</div>
+            <div>
+              <h3 class="entry-title">Activity Leader (Volunteer)</h3>
+              <p class="entry-org">Chantilly, Virginia, USA</p>
+              <ul class="entry-bullets">
+                <li>Designed and facilitated activity programs including workshops, games, and events.</li>
+                <li>Managed logistics and budgeting for a summer camp.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+          <div class="entry">
+            <div class="entry-date">2026 – 2027</div>
+            <div>
+              <h3 class="entry-title">MBA in Strategic Communication &amp; Marketing</h3>
+              <p class="entry-org">EFAP Paris, France</p>
+              <ul class="entry-bullets">
+                <li>Focus: Strategic Marketing, Crisis Communication, Media Relations, and Artificial Intelligence.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-date">2024 – 2027</div>
+            <div>
+              <h3 class="entry-title">Master RNCP Level 7 in Communications Management</h3>
+              <p class="entry-org">EFAP, France</p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-date">Feb – Jun 2026</div>
+            <div>
+              <h3 class="entry-title">University Exchange Semester</h3>
+              <p class="entry-org">Australian Catholic University (ACU) — Melbourne, Australia</p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-date">2021 – 2024</div>
+            <div>
+              <h3 class="entry-title">State Nursing Diploma</h3>
+              <p class="entry-org">École Rockefeller — Lyon, France</p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-date">2017 – 2021</div>
+            <div>
+              <h3 class="entry-title">Advanced High School Diploma</h3>
+              <p class="entry-org">Chantilly High School — Virginia, USA (French Baccalaureate equivalent)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </article>
+</body>
+</html>
